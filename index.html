@@ -1,0 +1,374 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Birthday Invitation</title></head><body>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html,body{margin:0;padding:0;width:100%;overflow-x:hidden;background:#14052f;} body { background:#14052f; }
+  .invite-wrap {
+    background: linear-gradient(135deg, #1a0533 0%, #2d0a5e 40%, #0d1a4a 100%);
+    border-radius: 20px;
+    overflow: hidden;
+    width:100%;max-width:600px;margin:0 auto;min-height:100vh;
+    position: relative;
+    font-family: 'Lato', sans-serif;
+    color: #fff;
+  }
+  .stars { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+  .star { position: absolute; border-radius: 50%; background: #fff; animation: twinkle var(--d) ease-in-out infinite alternate; }
+  @keyframes twinkle { from { opacity: 0.2; transform: scale(0.8); } to { opacity: 1; transform: scale(1.2); } }
+  .top-banner {
+    background: linear-gradient(90deg, #c8a028, #f7e07a, #c8a028);
+    text-align: center;
+    padding: 8px 16px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #3d2000;
+    font-weight: 700;
+    text-transform: uppercase;
+    position: relative; z-index: 2;
+  }
+  .content { position: relative; z-index: 2; padding: 24px 28px 32px; }
+  .youre-invited {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: #f7e07a;
+    letter-spacing: 4px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .name-block {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    text-shadow: 0 0 30px rgba(248,224,122,0.5);
+    margin-bottom: 4px;
+  }
+  .birthday-sub {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 5px;
+    color: #c8a028;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .divider {
+    display: flex; align-items: center; gap: 10px; margin: 0 auto 20px; max-width: 340px;
+  }
+  .divider-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #c8a028, transparent); }
+  .divider-icon { color: #f7e07a; font-size: 18px; }
+  .cake-area {
+    text-align:center;
+    margin-bottom:20px;
+}
+.cake-area img{
+    width:180px;
+    height:180px;
+    object-fit:cover;
+    border-radius:50%;
+    border:5px solid #f7e07a;
+    box-shadow:0 0 30px rgba(247,224,122,.5);
+    animation:float 3s ease-in-out infinite;
+    transition:.4s ease;
+}
+.cake-area img:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 40px rgba(247,224,122,.8);
+}
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  .date-badge {
+    background: linear-gradient(135deg, #c8a028, #f7e07a);
+    border-radius: 12px;
+    padding: 14px 24px;
+    text-align: center;
+    max-width: 320px;
+    margin: 0 auto 20px;
+  }
+  .date-badge .label { font-size: 11px; letter-spacing: 3px; color: #3d2000; text-transform: uppercase; font-weight: 700; }
+  .date-badge .date-text { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: #1a0533; }
+  .countdown-section {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(200,160,40,0.3);
+    border-radius: 14px;
+    padding: 18px 16px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+  .cd-label { font-size: 11px; letter-spacing: 3px; color: #f7e07a; text-transform: uppercase; margin-bottom: 12px; }
+  .cd-boxes { display: flex; gap: 10px; justify-content: center; }
+  .cd-box {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(200,160,40,0.4);
+    border-radius: 10px;
+    padding: 12px 10px 8px;
+    min-width: 68px;
+  }
+  .cd-num { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: #f7e07a; line-height: 1; }
+  .cd-unit { font-size: 10px; letter-spacing: 2px; color: rgba(255,255,255,0.6); text-transform: uppercase; margin-top: 4px; }
+  .location-section {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(200,160,40,0.3);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 18px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .loc-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
+  .loc-text .loc-title { font-size: 11px; letter-spacing: 3px; color: #f7e07a; text-transform: uppercase; margin-bottom: 4px; }
+  .loc-text .loc-venue { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+  .loc-text .loc-address { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+  .map-btn {
+    display: inline-block;
+    margin-top: 8px;
+    background: linear-gradient(90deg, #c8a028, #f7e07a);
+    color: #1a0533;
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .map-btn:hover { opacity: 0.85; }
+  .confetti-area { position: fixed; inset: 0; pointer-events: none; z-index: 1000; display: none; }
+  .confetti-piece {
+    position: absolute;
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    animation: confettiFall var(--dur) ease-in var(--delay) forwards;
+    opacity: 0;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+  .hbd-modal {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+    display: none; align-items: center; justify-content: center;
+    z-index: 999; flex-direction: column;
+  }
+  .hbd-modal.show { display: flex; }
+  .hbd-card {
+    background: linear-gradient(135deg, #1a0533, #2d0a5e);
+    border: 2px solid #f7e07a;
+    border-radius: 24px;
+    padding: 40px 32px;
+    text-align: center;
+    max-width: 340px;
+    animation: popIn 0.5s cubic-bezier(.34,1.56,.64,1) forwards;
+  }
+  @keyframes popIn { from{transform:scale(0.3);opacity:0} to{transform:scale(1);opacity:1} }
+  .hbd-emoji { font-size: 64px; display: block; margin-bottom: 12px; animation: pulse 0.6s ease-in-out infinite alternate; }
+  @keyframes pulse { from{transform:scale(1)} to{transform:scale(1.15)} }
+  .hbd-title { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: #f7e07a; margin-bottom: 8px; }
+  .hbd-name { font-family: 'Playfair Display', serif; font-style: italic; font-size: 22px; color: #fff; margin-bottom: 16px; }
+  .hbd-msg { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.6; margin-bottom: 20px; }
+  .hbd-close {
+    background: linear-gradient(90deg, #c8a028, #f7e07a);
+    color: #1a0533; border: none; border-radius: 24px;
+    padding: 10px 28px; font-size: 14px; font-weight: 700;
+    cursor: pointer;
+  }
+  .firework { position: absolute; width: 6px; height: 6px; border-radius: 50%; animation: shoot var(--dur2) ease-out var(--del2) forwards; opacity: 0; }
+  @keyframes shoot {
+    0% { transform: translate(0,0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+  }
+
+@media (max-width:768px){
+.invite-wrap{max-width:100vw;border-radius:0}
+.content{padding:18px}
+.name-block{font-size:2rem}
+.cake-area img{width:140px;height:140px}
+.cd-boxes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.location-section{flex-direction:column;text-align:center;align-items:center}
+.map-btn{display:block;width:100%}
+}
+
+</style>
+
+<div class="invite-wrap" id="invite">
+  <canvas class="stars" id="starsCanvas"></canvas>
+
+  <div class="top-banner">✦ A CELEBRATION TO REMEMBER ✦</div>
+
+  <div class="content">
+    <p class="youre-invited">You are cordially invited to</p>
+    <div class="name-block">Dushyanth Gowda's</div>
+    <p class="birthday-sub">Birthday Celebration</p>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-icon">★</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="cake-area">
+      <img src="bdayphoto.jpeg" alt="Dushyanth Gowda">
+    </div>
+
+    <div class="date-badge">
+      <div class="label">Date of Celebration</div>
+      <div class="date-text">June 28, 2026</div>
+    </div>
+
+    <div class="countdown-section">
+      <div class="cd-label">⏳ Countdown to the Big Day</div>
+      <div class="cd-boxes">
+        <div class="cd-box"><div class="cd-num" id="cd-days">--</div><div class="cd-unit">Days</div></div>
+        <div class="cd-box"><div class="cd-num" id="cd-hrs">--</div><div class="cd-unit">Hours</div></div>
+        <div class="cd-box"><div class="cd-num" id="cd-min">--</div><div class="cd-unit">Mins</div></div>
+        <div class="cd-box"><div class="cd-num" id="cd-sec">--</div><div class="cd-unit">Secs</div></div>
+      </div>
+    </div>
+
+    <div class="location-section">
+      <div class="loc-icon">📍</div>
+      <div class="loc-text">
+        <div class="loc-title">Venue</div>
+        <div class="loc-venue">Dinesh Nv House</div>
+        <div class="loc-address">Madanayakanahalli<br>Bengaluru, Karnataka 562162</div>
+        <a class="map-btn" href="https://maps.app.goo.gl/28tC3e3JGWwkgoDH9" target="_blank">
+          View on Maps →
+        </a>
+      </div>
+    </div>
+
+    <div class="divider" style="margin-bottom:14px;">
+      <div class="divider-line"></div>
+      <span class="divider-icon" style="font-size:14px">🎉</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <p style="text-align:center;font-size:13px;color:rgba(255,255,255,0.65);line-height:1.7;">
+      Join us for an evening of food, fun & unforgettable memories.<br>
+     
+    </p>
+  </div>
+</div>
+
+<div class="confetti-area" id="confettiArea"></div>
+<div class="hbd-modal" id="hbdModal">
+  <div class="hbd-card" id="fireworksContainer">
+    <span class="hbd-emoji">🎉</span>
+    <div class="hbd-title">Happy Birthday!</div>
+    <div class="hbd-name">Dushyanth Gowda</div>
+    <div class="hbd-msg">Wishing you a day as wonderful as you are!<br>May all your dreams come true. 🎂✨🥳</div>
+    <button class="hbd-close" onclick="document.getElementById('hbdModal').classList.remove('show')">Celebrate! 🎊</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  function drawStars() {
+    const canvas = document.getElementById('starsCanvas');
+    const wrap = document.getElementById('invite');
+    canvas.width = wrap.offsetWidth || 680;
+    canvas.height = wrap.offsetHeight || 820;
+    const ctx = canvas.getContext('2d');
+    for (let i = 0; i < 80; i++) {
+      const x = Math.random() * canvas.width;
+      const y = Math.random() * canvas.height;
+      const r = Math.random() * 1.5 + 0.3;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.7 + 0.3})`;
+      ctx.fill();
+    }
+  }
+  setTimeout(drawStars, 100);
+
+  let birthdayFired = false;
+
+  function updateCountdown() {
+    const now = new Date();
+    const target = new Date('2026-06-28T00:00:00');
+
+    const diff = target - now;
+
+    if (diff <= 0) {
+      document.getElementById('cd-days').textContent = '0';
+      document.getElementById('cd-hrs').textContent = '0';
+      document.getElementById('cd-min').textContent = '0';
+      document.getElementById('cd-sec').textContent = '0';
+      if (!birthdayFired) {
+        birthdayFired = true;
+        setTimeout(triggerBirthday, 400);
+      }
+      return;
+    }
+
+    const days = Math.floor(diff / 86400000);
+    const hrs = Math.floor((diff % 86400000) / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    const secs = Math.floor((diff % 60000) / 1000);
+
+    document.getElementById('cd-days').textContent = String(days).padStart(2,'0');
+    document.getElementById('cd-hrs').textContent = String(hrs).padStart(2,'0');
+    document.getElementById('cd-min').textContent = String(mins).padStart(2,'0');
+    document.getElementById('cd-sec').textContent = String(secs).padStart(2,'0');
+  }
+
+  function launchConfetti() {
+    const area = document.getElementById('confettiArea');
+    area.style.display = 'block';
+    area.innerHTML = '';
+    const colors = ['#f7e07a','#c8a028','#ff6eb4','#7ec8e3','#a78bfa','#34d399','#fb923c'];
+    for (let i = 0; i < 120; i++) {
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.style.cssText = `
+        left:${Math.random()*100}%;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        border-radius:${Math.random()>0.5?'50%':'2px'};
+        width:${6+Math.random()*8}px;
+        height:${6+Math.random()*8}px;
+        --dur:${2+Math.random()*3}s;
+        --delay:${Math.random()*1.5}s;
+      `;
+      area.appendChild(el);
+    }
+    setTimeout(() => { area.style.display='none'; area.innerHTML=''; }, 6000);
+  }
+
+  function launchFireworks() {
+    const container = document.getElementById('fireworksContainer');
+    const colors = ['#f7e07a','#ff6eb4','#7ec8e3','#a78bfa','#fb923c','#34d399','#fff'];
+    for (let i = 0; i < 20; i++) {
+      const el = document.createElement('div');
+      el.className = 'firework';
+      const angle = (i / 20) * Math.PI * 2;
+      const dist = 60 + Math.random() * 60;
+      el.style.cssText = `
+        left:50%; top:40%;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        --dur2:${0.6+Math.random()*0.6}s;
+        --del2:${Math.random()*0.5}s;
+        --tx:${Math.cos(angle)*dist}px;
+        --ty:${Math.sin(angle)*dist}px;
+      `;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 2000);
+    }
+  }
+
+  function triggerBirthday() {
+    document.getElementById('hbdModal').classList.add('show');
+    launchConfetti();
+    launchFireworks();
+    setInterval(launchFireworks, 1500);
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+})();
+</script>
+</body></html>
